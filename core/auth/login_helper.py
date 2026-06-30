@@ -9,4 +9,4 @@ login_manager.login_message_category='info'
 
 @login_manager.user_loader
 def load_user(user_id) -> User | None:
-    return User.query.get(int(user_id))
+    return User.query.get(user_id)
