@@ -25,3 +25,16 @@ def register():
     if not form.validate_on_submit():
         return (render_template('auth/register.html', form=form),
                                HTTPStatus.BAD_REQUEST)
+    user = User(form.username.data)
+    user.set_password(form.password.data)
+    db.session.add(user)
+    try :
+        db.session.commit()
+    except DatabaseError :
+        log.exception('Database error')
+        raise InternalServerError("Database error")
+
+    login_user(user)
+    flash('Congratulations, you are now a registered user!', 'success')
+    return redirect(url_for('index'))
+
