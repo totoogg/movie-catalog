@@ -35,7 +35,8 @@ def add_movie():
         return render_template(templates, form=form)
 
     if not form.validate_on_submit():
-        return (render_template(templates, form=form), HTTPStatus.BAD_REQUEST)
+        return (render_template(templates, form=form),
+                HTTPStatus.BAD_REQUEST)
 
     movie = Movie(
         title = form.title.data,
